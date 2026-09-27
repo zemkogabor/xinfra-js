@@ -1,0 +1,54 @@
+{
+  "name": "xinfra-js",
+  "version": "1.0.0",
+  "description": "JavaScript client for sending logs and errors to xInfra (Node.js, pino, Next.js).",
+  "license": "MIT",
+  "author": "zemkogabor",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zemkogabor/xinfra-js.git"
+  },
+  "homepage": "https://github.com/zemkogabor/xinfra-js#readme",
+  "bugs": "https://github.com/zemkogabor/xinfra-js/issues",
+  "keywords": ["xinfra", "logging", "error-tracking", "pino", "nextjs"],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./pino": {
+      "types": "./dist/pino.d.ts",
+      "default": "./dist/pino.js"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "default": "./dist/next.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build && vitest run",
+    "check": "pnpm typecheck && pnpm test",
+    "prepublishOnly": "pnpm check"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.2"
+  },
+  "packageManager": "pnpm@11.16.0"
+}
