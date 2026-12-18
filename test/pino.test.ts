@@ -28,6 +28,22 @@ describe("pino", () => {
     });
   });
 
+  it("adds the X-Request-Id header of pino-http as the request id tag", () => {
+    const line = JSON.stringify({
+      level: 50,
+      time: 1767323045000,
+      req: {
+        id: 1,
+        method: "GET",
+        url: "/api/orders",
+        headers: { host: "api.example.com", "x-request-id": "0f6c2a7e9b1d4c3a8e5f7b2d1c9a4e6f" },
+      },
+      msg: "Request failed",
+    });
+
+    expect(parsePinoLine(line)?.tags).toEqual({ request_id: "0f6c2a7e9b1d4c3a8e5f7b2d1c9a4e6f" });
+  });
+
   it("skips lines that are not pino JSON", () => {
     expect(parsePinoLine("plain text")).toBeNull();
     expect(parsePinoLine('{"msg":"no level"}')).toBeNull();

@@ -139,8 +139,9 @@ app.addHook("onClose", async () => {
 ```
 
 The `err` field becomes the exception, `req` gives the URL, method and client IP, and the other
-fields go to the context. pino levels are mapped like this: `fatal` → `critical`, `error` → `error`,
-`warn` → `warning`, `info` → `info`, `debug` and `trace` → `debug`.
+fields go to the context. If `req.headers` is logged (pino-http does it), the `X-Request-Id`
+header becomes the `request_id` tag. pino levels are mapped like this: `fatal` → `critical`,
+`error` → `error`, `warn` → `warning`, `info` → `info`, `debug` and `trace` → `debug`.
 
 ## Next.js
 
@@ -153,7 +154,9 @@ export const onRequestError = createOnRequestError();
 ```
 
 It sends the error with the URL, method, client IP, user agent and route, and waits until the
-event is sent. It works in the Node.js and the edge runtime.
+event is sent. It works in the Node.js and the edge runtime. The `X-Request-Id` header (e.g. nginx
+`$request_id`) is sent as the `request_id` tag, so the event can be linked to the access log line of
+the same request.
 
 Errors you catch yourself, e.g. in a route handler:
 
@@ -170,6 +173,9 @@ export async function POST(request: Request) {
   }
 }
 ```
+
+`requestInfoFromRequest()` also returns the `request_id` tag. To add your own tags, merge them:
+`{ ...info, tags: { ...info.tags, module: "billing" } }`.
 
 ## Node.js process handlers
 

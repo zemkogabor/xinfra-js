@@ -1,6 +1,7 @@
 import type { XInfraClient } from "./client.js";
 import type { XInfraEvent } from "./event.js";
 import type { Level } from "./levels.js";
+import { requestIdTags } from "./request-id.js";
 
 type Output = { write: (line: string) => unknown };
 
@@ -91,6 +92,7 @@ export function parsePinoLine(line: string): XInfraEvent | null {
   }
 
   const requestUrl = request !== null ? asString(request.url) : null;
+  const requestHeaders = request !== null ? asRecord(request.headers) : null;
   const server = asString(record.hostname);
 
   return {
@@ -105,11 +107,19 @@ export function parsePinoLine(line: string): XInfraEvent | null {
         : null,
     request: request !== null && requestUrl !== null ? { url: requestUrl, method: asString(request.method) ?? "" } : null,
     ip: request !== null ? asString(request.remoteAddress) : null,
+    // pino-http logs the request headers; Fastify does not by default
+    ...requestIdTags(requestHeaders !== null ? asHeader(requestHeaders["x-request-id"]) : null),
   };
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+}
+
+function asHeader(value: unknown): string | string[] | null {
+  return typeof value === "string" || (Array.isArray(value) && value.every((item) => typeof item === "string"))
+    ? value
+    : null;
 }
 
 function asString(value: unknown): string | null {
