@@ -1,6 +1,6 @@
 {
   "name": "xinfra-js",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "JavaScript client for sending logs and errors to xInfra (Node.js, pino, Next.js).",
   "license": "MIT",
   "author": "zemkogabor",
@@ -10,7 +10,13 @@
   },
   "homepage": "https://github.com/zemkogabor/xinfra-js#readme",
   "bugs": "https://github.com/zemkogabor/xinfra-js/issues",
-  "keywords": ["xinfra", "logging", "error-tracking", "pino", "nextjs"],
+  "keywords": [
+    "xinfra",
+    "logging",
+    "error-tracking",
+    "pino",
+    "nextjs"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
